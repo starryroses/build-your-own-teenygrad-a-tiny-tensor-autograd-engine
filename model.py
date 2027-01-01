@@ -59,7 +59,7 @@ def e(self, op):
     if op == UnaryOps.NEG:
         result = -x
     elif op == UnaryOps.RELU:
-        result = max(0,x)
+        result = np.maximum(0,x)
     elif op == UnaryOps.LOG:
         result = np.log(x)
     elif op == UnaryOps.EXP:
