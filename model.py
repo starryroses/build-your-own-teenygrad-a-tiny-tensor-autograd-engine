@@ -16,8 +16,11 @@ def prod(shape):
             product *= s
         return product
 
-# Step 2 - argsort (not yet solved)
-# TODO: implement
+# Step 2 - argsort
+def argsort(values):
+    import numpy as np
+    sorted_indices = np.argsort(values)
+    return sorted_indices.tolist()
 
 # Step 3 - make_op_enums (not yet solved)
 # TODO: implement
