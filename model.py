@@ -24,6 +24,7 @@ def argsort(values):
 
 # Step 3 - make_op_enums
 def make_op_enums():
+    import enum
     UnaryOps = enum.Enum('UnaryOps',['NEG','RELU','LOG','EXP','SQRT','SIGMOID'])
     BinaryOps = enum.Enum('BinaryOps',['ADD','SUB','MUL','DIV','CMPLT','MAX'])
     ReduceOps = enum.Enum('ReduceOps',['SUM','MAX'])
@@ -51,8 +52,26 @@ def rand(shape, seed=None):
     data = rng.random(shape).astype(np.float32)
     return LazyBuffer(data)
 
-# Step 7 - lazybuffer_unary_e (not yet solved)
-# TODO: implement
+# Step 7 - lazybuffer_unary_e
+def e(self, op):
+    import numpy as np
+    x = self._np
+    if op == UnaryOps.NEG:
+        result = -x
+    elif op == UnaryOps.RELU:
+        result = max(0,x)
+    elif op == UnaryOps.LOG:
+        result = np.log(x)
+    elif op == UnaryOps.EXP:
+        result = np.exp(x)
+    elif op == UnaryOps.SQRT:
+        result = np.sqrt(x)
+    elif op == UnaryOps.SIGMOID:
+        result =  (1/(1+np.exp(-x)))
+    else:
+        raise ValueError(f"Unsupported unary operation: {op}")
+    return LazyBuffer(result)
+LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e (not yet solved)
 # TODO: implement
